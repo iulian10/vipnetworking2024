@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-q/0mniOdnUEmQcWLf3n+EXqte7/ZHLx+na9rmExbMa0='; connect-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-B6jHtetKNbVAQvbyt0J1C3uwY2z16UpKxSfXOMWpRSI='; connect-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Primul pas · contul Claude · Agentul 007</title>
 <meta name="description" content="Agentul 007: cursul și programul care pun un agent Claude să lucreze pe calculatorul dumneavoastră Windows. Gratuit în perioada de lansare.">
@@ -29,7 +29,7 @@
     <h1 class="h1">Contul Claude. <span>Creierul agentului.</span></h1>
     <p class="ld">Agentul lucrează cu Claude, de la firma Anthropic. Contul se face o singură dată, pe claude.ai, în câteva minute.</p>
     <div class="card" style="padding:10px 28px;margin:30px auto 0;max-width:760px;text-align:left">
-      <div class="pp" data-i="1"><b>1</b><div><p class="t">Deschideți claude.ai în Chrome</p><p class="d">Scrieți claude.ai sus, în bara de adrese, și apăsați Enter.</p></div></div>
+      <div class="pp" data-i="1"><b>1</b><div><p class="t">Deschideți <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></p><p class="d">Apăsați pe link: se deschide pagina unde vă faceți contul.</p></div></div>
       <div class="pp" data-i="2"><b>2</b><div><p class="t">Intrați cu Google sau cu e-mailul</p><p class="d">„Continuați cu Google”, sau scrieți adresa de e-mail și codul primit pe mail.</p></div></div>
       <div class="pp" data-i="3"><b>3</b><div><p class="t">Alegeți abonamentul</p><p class="d">20 $ sau 100 $ pe lună. Recomandăm întâi 20 $: vedeți cât vă ajunge, apoi urcați.</p></div></div>
       <div class="pp" data-i="4"><b>4</b><div><p class="t">Plătiți cu cardul</p><p class="d">Ca la orice cumpărătură pe internet. Gata: contul e făcut.</p></div></div>
@@ -37,14 +37,15 @@
   </section>
 </main>
 <style>
-.pp{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-top:.5px solid rgba(29,38,33,.1);opacity:.42;transition:opacity .5s}
+.pp{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-top:.5px solid rgba(29,38,33,.1);transition:opacity .5s}
+.pp.inca{opacity:.42}
 .pp:first-child{border-top:0}
 .pp.acum,.pp.gata{opacity:1}
 .pp b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 16px var(--disp);color:#fbf7ee;background:linear-gradient(180deg,#4a8b72,#28594a);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 6px rgba(29,38,33,.18)}
 .pp .t{font:600 20px/1.25 var(--disp);letter-spacing:-.015em}
 .pp .d{font-size:15.5px;color:var(--mut);margin-top:4px}
 </style>
-<script>window.pasCont = i => document.querySelectorAll('.pp').forEach(p => { const k = +p.dataset.i; p.className = 'pp' + (k === i ? ' acum' : k < i ? ' gata' : ''); });
+<script>window.pasCont = i => document.querySelectorAll('.pp').forEach(p => { const k = +p.dataset.i; p.className = 'pp' + (k === i ? ' acum' : k < i ? ' gata' : ' inca'); });
 const q = +new URLSearchParams(location.search).get('pas'); if (q) window.pasCont(q);</script>
 <footer class="w"><div class="sub">
   <span>Agentul 007 · curs și program · un produs <b>VIP NETWORKING S.R.L.</b> · CUI 50901241 · J2024042272009</span>
