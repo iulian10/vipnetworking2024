@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-RKP06e0tMNKeb4DYytuejCngU2PUMKPYhqEbk0qgy+w='; connect-src https://script.google.com/macros/s/AKfycbx93LahkdtHuTjxw5sx5_JjcUyHePyQFwf4PyIYSLlkMbqHg5JtWInM3LZt74OWA2mC/exec https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-b/zaT+o3Hd+k2bMitv/K3eMX2t+0J0vhUy1UPJ+206g='; connect-src https://script.google.com/macros/s/AKfycbx93LahkdtHuTjxw5sx5_JjcUyHePyQFwf4PyIYSLlkMbqHg5JtWInM3LZt74OWA2mC/exec https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Comanda · Agentul 007</title>
 <meta name="description" content="Agentul 007: cursul și programul care pun un agent Claude să lucreze pe calculatorul dumneavoastră Windows. Gratuit în perioada de lansare.">
@@ -34,7 +34,7 @@
         <div class="l"><span>Actualizări</span><span>gratuite</span></div>
         <div class="l t"><span>Total</span><span>0 lei</span></div>
       </div>
-      <p class="dupa">Nu vă cerem cardul. Primiți pe e-mail linkul de descărcare și codul de activare. Abonamentul Claude nu e inclus: se face separat, la <a href="https://claude.com/pricing" target="_blank" rel="noopener">Anthropic</a> (pașii: <a href="/agentul-007/primul-pas/">primul pas</a>).</p>
+      <p class="dupa"><span id="fraza-card">Nu vă cerem cardul.</span> Primiți pe e-mail linkul de descărcare și codul de activare. Abonamentul Claude nu e inclus: se face separat, la <a href="https://claude.com/pricing" target="_blank" rel="noopener">Anthropic</a> (pașii: <a href="/agentul-007/primul-pas/">primul pas</a>).</p>
     </div>
     <form class="card form" id="comanda" novalidate>
       <span class="mod">Lansare · 0 lei · fără card</span>
@@ -56,8 +56,16 @@ const SERVER = "https://script.google.com/macros/s/AKfycbx93LahkdtHuTjxw5sx5_Jjc
 const $ = s => document.querySelector(s);
 const Q = new URLSearchParams(location.search);
 const PROBA = Q.get("proba") === "1"; // pagina de probă pentru card (Stripe, 0 lei); vizitatorii obișnuiți nu o văd
-const ETICHETA = PROBA ? "Continuați la card" : "Primiți cursul gratuit";
+let CARD = PROBA, ETICHETA = PROBA ? "Continuați la card" : "Primiți cursul gratuit";
 if (PROBA) { $(".mod").textContent = "Probă · cardul se salvează, 0 lei"; $("#trimite").textContent = ETICHETA; }
+// Când serverul are cheia live, toate comenzile trec prin pagina Stripe: textul se schimbă singur, fără alt build
+fetch(SERVER).then(r => r.json()).then(r => {
+  if (!r || r.card !== "pornit" || $("#trimite").disabled) return;
+  CARD = true; ETICHETA = "Continuați la card";
+  $(".mod").textContent = "Lansare · 0 lei · cardul doar se salvează";
+  $("#trimite").textContent = ETICHETA;
+  $("#fraza-card").textContent = "Cardul se salvează pe pagina securizată Stripe: nu luăm niciun ban de pe el.";
+}).catch(() => {});
 if (Q.get("anulat") === "1") { $("#msg").className = "msg rau"; $("#msg").textContent = "Ați ieșit de pe pagina cardului, iar comanda nu e terminată. Apăsați din nou butonul ca să continuați."; }
 $("#comanda").addEventListener("submit", async e => {
   e.preventDefault();
@@ -65,7 +73,7 @@ $("#comanda").addEventListener("submit", async e => {
   const d = { nume: $("#nume").value.trim(), email: $("#email").value.trim(), termeni: $("#termeni").checked, oferte: $("#oferte").checked, site: $("#site").value, proba: PROBA };
   if (d.nume.length < 3 || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)) { m.className = "msg rau"; m.textContent = "Scrieți numele și un e-mail corect."; return; }
   if (!d.termeni) { m.className = "msg rau"; m.textContent = "Bifați termenii și politica de confidențialitate, ca să mergem mai departe."; return; }
-  b.disabled = true; b.classList.add("lucru"); b.textContent = PROBA ? "Pregătim pagina cardului…" : "Trimitem e-mailul…"; m.className = "msg"; m.textContent = "";
+  b.disabled = true; b.classList.add("lucru"); b.textContent = CARD ? "Pregătim pagina cardului…" : "Trimitem e-mailul…"; m.className = "msg"; m.textContent = "";
   const inapoi = t => { m.className = "msg rau"; m.textContent = t; b.disabled = false; b.classList.remove("lucru"); b.textContent = ETICHETA; };
   try {
     // text/plain: cererea pleacă direct, fără întrebarea în plus a browserului (CORS)
