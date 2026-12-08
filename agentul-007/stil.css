@@ -1,0 +1,56 @@
+/* Agentul 007 · ce are în plus SITE-UL față de program (piesele comune sunt în /f.css, același fișier ca în program). */
+.nav .dr .b1.navb{min-height:34px;padding:0 16px;font-size:13.5px;color:#fbf7ee}
+.nav .dr .b1.navb:hover{color:#fbf7ee}
+/* plata */
+.pl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px;align-items:start;padding:56px 0 0}
+.pl .h1{font-size:44px;margin-bottom:24px}
+.rez{padding:8px 26px}
+.rez .l{display:flex;justify-content:space-between;gap:16px;padding:15px 0;font-size:15.5px;border-top:.5px solid rgba(29,38,33,.1)}
+.rez .l:first-child{border-top:0}
+.rez .l span:last-child{color:var(--mut);text-align:right}
+.rez .l.t{font:600 20px/1.2 var(--disp);letter-spacing:-.02em}
+.rez .l.t span:last-child{color:var(--cer)}
+.rez .v{color:var(--verde)!important;font-weight:600}
+.dupa{font-size:14.5px;color:var(--mut);margin-top:16px;max-width:520px}
+.form{padding:26px 26px 22px}
+.mod{display:inline-block;margin-bottom:18px;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:600;color:#7a5a1f;background:linear-gradient(180deg,#fbf3e2,#f4e7cb);box-shadow:inset 0 0 0 .5px rgba(164,123,48,.4)}
+.mt{font:600 19px/1.2 var(--disp);letter-spacing:-.018em}
+.mt2{font-size:13.5px;color:var(--mut);margin:3px 0 12px}
+.cmp{display:block;margin-top:10px}
+.cmp span{display:block;font-size:13px;font-weight:500;color:#4b473e;margin-bottom:6px}
+.cmp input{width:100%;font:16px var(--ui);padding:0 15px;min-height:48px;border:0;border-radius:12px;background:#fff;color:var(--cer);outline:none;box-shadow:inset 0 0 0 1px rgba(60,45,15,.16),inset 0 1px 2px rgba(60,45,15,.05)}
+.cmp input.nr{font-family:var(--mono);letter-spacing:.04em}
+.cmp input:focus{box-shadow:inset 0 0 0 1.5px var(--verde),0 0 0 4px rgba(51,112,90,.13)}
+.dou{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bif{display:flex;gap:10px;align-items:flex-start;margin:18px 0 18px;font-size:13.5px;color:#4b473e;cursor:pointer}
+.bif input{width:18px;height:18px;margin-top:1px;accent-color:var(--verde);flex:none}
+.form .b1{width:100%}
+.msg{min-height:20px;margin-top:10px;font-size:14px;font-weight:500;color:var(--mut)}
+.msg.rau{color:var(--rosu)}.msg.bun{color:var(--verde)}
+.sig{font-size:12px;color:var(--gri);margin-top:6px}
+/* confirmarea */
+.ok{max-width:720px;margin:0 auto;padding:64px 0 0;text-align:left}
+.ok .ld{margin-bottom:24px}
+.ok .nt{font-size:13.5px;color:var(--mut);margin-top:16px}
+.ico.mare-ok{width:56px;height:56px;border-radius:16px;margin-bottom:22px;color:#fff;background:linear-gradient(180deg,#4a8b72,#2b624d);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 .5px rgba(18,44,34,.4),0 10px 22px -8px rgba(36,81,63,.55)}
+.ico.mare-ok svg{width:28px;height:28px}
+.now .a{max-width:none}
+@media (max-width:900px){
+ .pl{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px}.pl .h1{font-size:32px}
+ .ok{padding-top:40px}
+ .rez{padding:4px 18px}.form{padding:20px 18px}
+}
+
+/* ── doar pe site-ul PUBLIC (lansare) ── */
+.capc{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.bif a,.dupa a,.fin a,.now a,.sub a,.legal a{color:var(--verde);text-decoration:underline;text-underline-offset:2px}
+.sub a{color:var(--mut)}
+footer .ai{font-size:12.5px;line-height:1.55;color:var(--mut);margin:-12px 0 28px;max-width:860px}
+footer .ai b{color:#4b473e;font-weight:600}
+.legal{max-width:760px;padding-top:56px;padding-bottom:10px}
+.rez .l span:last-child{white-space:nowrap}
+.legal .h1{font-size:44px;margin-bottom:10px}
+.legal h2{font:600 21px/1.25 var(--disp);letter-spacing:-.015em;margin:30px 0 8px;color:var(--cer)}
+.legal p,.legal li{font-size:16px;line-height:1.6;color:#3d3a32;margin:0 0 10px}
+.legal ul{padding-left:20px;margin:0 0 10px}
+@media (max-width:900px){.legal{padding-top:36px}.legal .h1{font-size:32px}}

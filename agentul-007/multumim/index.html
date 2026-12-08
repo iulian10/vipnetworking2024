@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mulțumim · Agentul 007</title>
+<meta name="description" content="Agentul 007: cursul și programul care pun un agent Claude să lucreze pe calculatorul dumneavoastră Windows. Gratuit în perioada de lansare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/agentul-007/f.css">
+<link rel="stylesheet" href="/agentul-007/stil.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a8b72"/><stop offset="1" stop-color="#28594a"/></linearGradient>
+  <symbol id="logo" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="url(#lg)"/><rect x=".5" y=".5" width="27" height="27" rx="7.5" fill="none" stroke="#fff" stroke-opacity=".18"/><path d="M8.5 19.5C8.5 12.5 12.3 9 19.5 8.5c0 7.3-3.8 11-11 11z" fill="#f6f0e2"/><path d="M8.5 19.5l6.5-6.5" stroke="#2f6852" stroke-width="1.1"/></symbol>
+</defs></svg>
+<p class="test"><b>Lansare.</b> Acum e gratuit: 0 lei. Abonamentul Claude se plătește separat, la Anthropic.</p>
+<header class="nav w">
+  <a class="marca" href="/agentul-007/"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#logo"/></svg>Agentul 007</a>
+  <div class="dr"><a href="/agentul-007/#ce">Ce primiți</a><a href="/agentul-007/#cum">Cum merge</a><a href="/agentul-007/#pret">Preț</a><a class="b1 navb" href="/agentul-007/comanda/">Comandați</a></div>
+</header>
+<main class="w">
+  <section class="ok">
+    <span class="ico mare-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4 4L18.5 7.5"/></svg></span>
+    <p class="ey">Pasul 3 din 4 · e-mailul</p>
+    <h1 class="h1">Vă mulțumim<span id="pn"></span>. <span>Comanda e făcută.</span></h1>
+    <p class="ld" id="ld">V-am trimis un e-mail. În el găsiți linkul de descărcare a programului și codul de activare.</p>
+    <div class="card rez" id="rez" hidden>
+      <div class="l"><span>Comanda</span><span id="nr"></span></div>
+      <div class="l"><span>Suma</span><span>0 lei · gratuit, la lansare</span></div>
+      <div class="l"><span>E-mailul</span><span class="v">trimis</span></div>
+    </div>
+    <div class="now ok" style="margin-top:22px"><div><div class="k">Ce urmează</div><div class="t">Deschideți e-mailul</div><div class="a">Apăsați „Descărcați Agentul 007”, apoi deschideți fișierul descărcat. Programul face restul. Nu aveți încă cont Claude? <a href="/agentul-007/primul-pas/">Primul pas</a>.</div></div></div>
+    <p class="nt">Nu găsiți e-mailul în 5 minute? Verificați folderul Spam sau Promoții. Îl vedeți de la „Agentul 007 · VIP NETWORKING”.</p>
+  </section>
+</main>
+<script>
+try {
+  const c = JSON.parse(sessionStorage.getItem("ag007") || "null");
+  if (c) {
+    document.getElementById("pn").textContent = ", " + c.prenume;
+    const ld = document.getElementById("ld");
+    ld.textContent = (c.retrimis ? "V-am retrimis e-mailul cu același cod la " : "V-am trimis un e-mail la ");
+    const b = document.createElement("b"); b.textContent = c.email; ld.appendChild(b);
+    ld.appendChild(document.createTextNode(". În el găsiți linkul de descărcare a programului și codul de activare."));
+    document.getElementById("nr").textContent = c.comanda; document.getElementById("rez").hidden = false;
+  }
+} catch (x) {}
+</script>
+<footer class="w"><div class="sub">
+  <span>Agentul 007 · curs și program · un produs <b>VIP NETWORKING S.R.L.</b> · CUI 50901241 · J2024042272009</span>
+  <span><a href="/agentul-007/termeni/">Termeni</a> · <a href="/agentul-007/confidentialitate/">Confidențialitate</a> · <a href="mailto:iuli.panciu@vipnetworking2024.com">Contact</a> · <a href="https://anpc.ro/" rel="noopener">ANPC</a> · <a href="https://anpc.ro/ce-este-sal/" rel="noopener">SAL</a></span>
+</div><p class="ai"><b>Agentul 007 folosește inteligență artificială.</b> Când îi scrieți agentului, vorbiți cu un program (Claude, de la Anthropic), nu cu un om. Poate greși: verificați ce face înainte să vă bazați pe rezultat. Agentul 007 nu este un produs Anthropic.</p></footer>
+</body>
+</html>
