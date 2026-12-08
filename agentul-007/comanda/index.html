@@ -63,7 +63,7 @@ $("#comanda").addEventListener("submit", async e => {
   const inapoi = t => { m.className = "msg rau"; m.textContent = t; b.disabled = false; b.classList.remove("lucru"); b.textContent = "Primiți cursul gratuit"; };
   try {
     // text/plain: cererea pleacă direct, fără întrebarea în plus a browserului (CORS)
-    const r = await (await fetch(SERVER + "/api/comanda", { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })).json();
+    const r = await (await fetch(SERVER + "?r=api/comanda", { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })).json();
     if (!r.ok) return inapoi(r.motiv || "Nu am putut trimite comanda. Încercați din nou.");
     try { sessionStorage.setItem("ag007", JSON.stringify({ prenume: r.prenume || d.nume.split(" ")[0], email: d.email.toLowerCase(), comanda: r.comanda, retrimis: !!r.retrimis })); } catch (x) {}
     m.className = "msg bun"; m.textContent = "Gata. V-am trimis e-mailul.";
