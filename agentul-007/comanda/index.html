@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-RKP06e0tMNKeb4DYytuejCngU2PUMKPYhqEbk0qgy+w='; connect-src https://script.google.com/macros/s/AKfycbx93LahkdtHuTjxw5sx5_JjcUyHePyQFwf4PyIYSLlkMbqHg5JtWInM3LZt74OWA2mC/exec https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Comanda · Agentul 007</title>
 <meta name="description" content="Agentul 007: cursul și programul care pun un agent Claude să lucreze pe calculatorul dumneavoastră Windows. Gratuit în perioada de lansare.">
@@ -44,9 +44,10 @@
       <label class="cmp"><span>E-mail</span><input id="email" type="email" autocomplete="email" maxlength="120"></label>
       <label class="cmp capc" aria-hidden="true"><span>Site</span><input id="site" tabindex="-1" autocomplete="off"></label>
       <label class="bif"><input type="checkbox" id="termeni"><span>Am citit <a href="/agentul-007/termeni/" target="_blank">termenii</a> (licență personală, pe un singur calculator; agentul folosește inteligență artificială) și <a href="/agentul-007/confidentialitate/" target="_blank">politica de confidențialitate</a>.</span></label>
+      <label class="bif"><input type="checkbox" id="oferte"><span>Vreau să primesc pe e-mail oferte și noutăți de la VIP Networking 2024. Mă pot dezabona oricând, cu un clic.</span></label>
       <button class="b1 mare" id="trimite" type="submit">Primiți cursul gratuit</button>
       <p class="msg" id="msg" role="status"></p>
-      <p class="sig">Folosim numele și e-mailul doar ca să vă trimitem programul și codul. Fără reclame.</p>
+      <p class="sig">Folosim numele și e-mailul ca să vă trimitem programul și codul. Oferte vă trimitem doar dacă bifați a doua căsuță; ea nu este obligatorie.</p>
     </form>
   </div>
 </main>
@@ -61,7 +62,7 @@ if (Q.get("anulat") === "1") { $("#msg").className = "msg rau"; $("#msg").textCo
 $("#comanda").addEventListener("submit", async e => {
   e.preventDefault();
   const m = $("#msg"), b = $("#trimite");
-  const d = { nume: $("#nume").value.trim(), email: $("#email").value.trim(), termeni: $("#termeni").checked, site: $("#site").value, proba: PROBA };
+  const d = { nume: $("#nume").value.trim(), email: $("#email").value.trim(), termeni: $("#termeni").checked, oferte: $("#oferte").checked, site: $("#site").value, proba: PROBA };
   if (d.nume.length < 3 || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)) { m.className = "msg rau"; m.textContent = "Scrieți numele și un e-mail corect."; return; }
   if (!d.termeni) { m.className = "msg rau"; m.textContent = "Bifați termenii și politica de confidențialitate, ca să mergem mai departe."; return; }
   b.disabled = true; b.classList.add("lucru"); b.textContent = PROBA ? "Pregătim pagina cardului…" : "Trimitem e-mailul…"; m.className = "msg"; m.textContent = "";

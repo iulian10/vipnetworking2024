@@ -54,6 +54,7 @@ section.ok{max-width:720px;margin:0 auto;padding:64px 0 0;text-align:left}
 }
 
 /* ── doar pe site-ul PUBLIC (lansare) ── */
+.bif+.bif{margin-top:-6px}
 .capc{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .bif a,.dupa a,.fin a,.now a,.sub a,.legal a{color:var(--verde);text-decoration:underline;text-underline-offset:2px}
 .sub a{color:var(--mut)}
@@ -66,3 +67,4 @@ footer .ai b{color:#4b473e;font-weight:600}
 .legal p,.legal li{font-size:16px;line-height:1.6;color:#3d3a32;margin:0 0 10px}
 .legal ul{padding-left:20px;margin:0 0 10px}
 @media (max-width:900px){.legal{padding-top:36px}.legal .h1{font-size:32px}}
+.rez #lnr[hidden]+.l{border-top:0}

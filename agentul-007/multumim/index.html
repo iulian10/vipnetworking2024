@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'sha256-KoPV3TW00JJD3C19iT3G0Pm7/uVc3NKDWCt8oKBdw3U='; connect-src https://script.google.com/macros/s/AKfycbx93LahkdtHuTjxw5sx5_JjcUyHePyQFwf4PyIYSLlkMbqHg5JtWInM3LZt74OWA2mC/exec https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Mulțumim · Agentul 007</title>
 <meta name="description" content="Agentul 007: cursul și programul care pun un agent Claude să lucreze pe calculatorul dumneavoastră Windows. Gratuit în perioada de lansare.">
@@ -30,7 +30,7 @@
     <h1 class="h1">Vă mulțumim<span id="pn"></span>. <span>Comanda e făcută.</span></h1>
     <p class="ld" id="ld">V-am trimis un e-mail. În el găsiți linkul de descărcare a programului și codul de activare.</p>
     <div class="card rez" id="rez" hidden>
-      <div class="l"><span>Comanda</span><span id="nr"></span></div>
+      <div class="l" id="lnr"><span>Comanda</span><span id="nr"></span></div>
       <div class="l"><span>Suma</span><span>0 lei · gratuit, la lansare</span></div>
       <div class="l" id="lcard" hidden><span>Cardul</span><span id="card"></span></div>
       <div class="l"><span>E-mailul</span><span class="v">trimis</span></div>
@@ -44,12 +44,13 @@ const SERVER = "https://script.google.com/macros/s/AKfycbx93LahkdtHuTjxw5sx5_Jjc
 const $ = s => document.getElementById(s);
 const arata = c => {
   if (!c) return;
-  $("pn").textContent = ", " + c.prenume;
+  if (c.prenume) $("pn").textContent = ", " + c.prenume;
   const ld = $("ld");
   ld.textContent = (c.retrimis ? "V-am retrimis e-mailul cu același cod la " : "V-am trimis un e-mail la ");
   const b = document.createElement("b"); b.textContent = c.email; ld.appendChild(b);
   ld.appendChild(document.createTextNode(". În el găsiți linkul de descărcare a programului și codul de activare."));
-  $("nr").textContent = c.comanda; $("rez").hidden = false;
+  if (c.comanda) $("nr").textContent = c.comanda; else $("lnr").hidden = true; // la retrimitere serverul nu mai spune numărul comenzii
+  $("rez").hidden = false;
   if (c.card && c.card.last4) { $("card").textContent = String(c.card.brand || "card").toUpperCase() + " ···· " + c.card.last4 + " · salvat, nu s-a luat nimic"; $("lcard").hidden = false; }
 };
 const s = new URLSearchParams(location.search).get("s");

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Confidențialitate · Agentul 007</title>
 <meta name="description" content="Agentul 007: cursul și programul care pun un agent Claude să lucreze pe calculatorul dumneavoastră Windows. Gratuit în perioada de lansare.">
@@ -24,7 +24,7 @@
   <div class="dr"><a href="/agentul-007/#ce">Ce primiți</a><a href="/agentul-007/#cum">Cum merge</a><a href="/agentul-007/#pret">Preț</a><a class="b1 navb" href="/agentul-007/comanda/">Comandați</a></div>
 </header>
 <main class="w legal">
-  <p class="ey">Versiunea din 8 decembrie 2026</p>
+  <p class="ey">Versiunea din 8 decembrie 2026 · adăugate: ofertele pe e-mail, rapoartele de probleme și conectarea la contul Claude</p>
   <h1 class="h1">Confidențialitate. <span>Ce date avem și de ce.</span></h1>
 
   <h2>Cine răspunde de date</h2>
@@ -37,28 +37,52 @@
     <li><b>ID-ul calculatorului</b>, la activare: un șir de 16 caractere calculat din codul pe care Windows îl dă instalării. Nu conține numele calculatorului, numele dumneavoastră sau fișiere.</li>
     <li>Data comenzii, datele activărilor și câte e-mailuri v-am trimis.</li>
     <li><b>Cardul, doar dacă pagina de comandă vi-l cere:</b> tipul cardului (de exemplu Visa), ultimele 4 cifre și codul de client dat de Stripe. Numărul întreg al cardului, data de expirare și codul CVC nu ajung la noi.</li>
+    <li><b>Acordul pentru oferte, doar dacă bifați căsuța separată</b> de pe pagina de comandă: data la care ați bifat-o și versiunea textului bifat. Dacă vă dezabonați, data dezabonării. Fiecare client are un cod de dezabonare, folosit doar în linkul din e-mailuri.</li>
+    <li><b>Rapoartele de probleme, doar când ni le trimiteți dumneavoastră</b> din program. Ce conțin și cum le folosim: mai jos, la „Rapoartele de probleme”.</li>
   </ul>
 
   <h2>Ce NU vedem</h2>
-  <p>Ce îi cereți agentului, fișierele dumneavoastră și răspunsurile lui Claude nu trec pe la noi. Ele merg direct între calculatorul dumneavoastră și Anthropic, prin contul dumneavoastră Claude, după <a href="https://www.anthropic.com/legal/privacy" rel="noopener">politica Anthropic</a>. Programul trimite la serverul nostru un singur lucru: codul și ID-ul calculatorului, la activare. Paginile acestea nu folosesc cookie-uri și nu au reclame.</p>
+  <p>Ce îi cereți agentului, fișierele dumneavoastră și răspunsurile lui Claude nu trec pe la noi. Ele merg direct între calculatorul dumneavoastră și Anthropic, prin contul dumneavoastră Claude, după <a href="https://www.anthropic.com/legal/privacy" rel="noopener">politica Anthropic</a>. Programul trimite la serverul nostru doar codul și ID-ul calculatorului, la activare, și raportul de problemă, numai când apăsați dumneavoastră „Trimiteți”. Paginile acestea nu folosesc cookie-uri și nu au reclame.</p>
+
+  <h2>Conectarea la contul Claude</h2>
+  <p>Agentul 007 pornește pe calculatorul dumneavoastră programul oficial Claude Code, care deschide pagina de conectare Anthropic în browser. Parola o scrieți doar pe pagina Anthropic: Agentul 007 nu o vede și nu o păstrează. Datele de conectare le păstrează Claude Code pe calculatorul dumneavoastră (pe Windows, în folderul .claude al utilizatorului). Fereastra Conexiuni afișează adresa de e-mail a contului, abonamentul și numele conectorilor doar pe ecranul dumneavoastră: nu ni le trimite și nu le salvează. Contul Claude și conectorii (de exemplu Gmail sau Google Drive) sunt servicii ale Anthropic și ale furnizorilor respectivi și urmează politicile lor de confidențialitate.</p>
+
+  <h2>Rapoartele de probleme</h2>
+  <ul>
+    <li><b>Captura</b> se face doar când apăsați „Raportați o problemă” și arată fereastra programului. O vedeți înainte de trimitere și o puteți șterge.</li>
+    <li><b>Raportul pleacă doar când apăsați „Trimiteți”.</b> Fără internet, îl puteți salva pe calculator și ni-l trimiteți când doriți.</li>
+    <li><b>Ce conține:</b> descrierea scrisă de dumneavoastră; captura ferestrei, dacă nu ați șters-o; versiunea programului și a sistemului Windows; numărul comenzii și ID-ul calculatorului (niciodată codul de activare); e-mailul, dacă l-ați lăsat; și, dacă alegeți, jurnalul programului (starea verificării și a instalării și ultimele erori). Din jurnal, parolele, cheile, codurile și adresele de e-mail sunt ascunse automat.</li>
+    <li><b>La ce îl folosim:</b> doar ca să găsim și să reparăm erorile programului și să vă răspundem. La citirea rapoartelor și la repararea programului ne ajută un asistent AI: Claude, de la Anthropic.</li>
+    <li><b>Unde stă:</b> în contul Google Workspace al firmei: un rând într-un tabel Google Sheets, captura într-un folder Google Drive nepartajat și un e-mail către noi.</li>
+  </ul>
 
   <h2>De ce le folosim</h2>
-  <p>Ca să vă trimitem programul și codul, să activăm licența pe calculatorul dumneavoastră și să vă răspundem când ne scrieți. Temeiul legal: executarea contractului pe care îl facem când comandați (art. 6 alin. (1) lit. b din Regulamentul (UE) 2016/679, GDPR). Nu vă trimitem reclame și nu vindem datele.</p>
+  <ul>
+    <li><b>Comanda și licența:</b> ca să vă trimitem programul și codul, să activăm licența pe calculatorul dumneavoastră și să vă răspundem când ne scrieți. Tot aici intră e-mailurile strict legate de licență (de exemplu, o actualizare importantă sau o problemă de securitate a programului). Temeiul legal: executarea contractului pe care îl facem când comandați (art. 6 alin. (1) lit. b din Regulamentul (UE) 2016/679, GDPR).</li>
+    <li><b>Oferte și noutăți pe e-mail:</b> doar dacă bifați căsuța separată de pe pagina de comandă. Căsuța nu este bifată dinainte și nu este obligatorie: fără ea, comanda merge la fel. Temeiul legal: consimțământul dumneavoastră (art. 6 alin. (1) lit. a GDPR și art. 12 din Legea nr. 506/2004). Vă puteți retrage acordul oricând, cu un clic pe linkul „Dezabonare” din subsolul fiecărui e-mail sau scriindu-ne. Retragerea nu afectează mesajele trimise înainte. Fără acord nu vă trimitem oferte.</li>
+    <li><b>Rapoartele de probleme:</b> ca să găsim și să reparăm erorile programului și să vă răspundem, dacă ne-ați lăsat e-mailul. Temeiul legal: executarea contractului și interesul nostru legitim de a repara produsul pe care îl folosiți (art. 6 alin. (1) lit. b și f GDPR).</li>
+  </ul>
+  <p>Nu vindem datele și nu le dăm altor firme pentru reclame.</p>
 
   <h2>Unde stau datele</h2>
   <ul>
-    <li><b>Google Workspace</b> (contul firmei): comenzile stau într-un tabel Google, iar e-mailul pleacă din Gmail-ul firmei.</li>
+    <li><b>Google Workspace</b> (contul firmei): comenzile, acordul pentru oferte și rapoartele de probleme stau într-un tabel Google, capturile ecranului într-un folder Google Drive al firmei (nepartajat), iar e-mailurile pleacă din Gmail-ul firmei.</li>
     <li><b>GitHub</b>: găzduiește aceste pagini și fișierul de descărcare. GitHub vede adresa IP a celor care intră pe site sau descarcă programul.</li>
     <li><b>Google Fonts</b>: literele paginii se încarcă de la Google, care vede adresa IP.</li>
     <li><b>Stripe</b> (Stripe Payments Europe, Ltd., Irlanda), doar dacă pagina de comandă vă cere cardul: îl scrieți direct pe pagina securizată Stripe, care îl păstrează. La salvarea cardului nu se ia niciun ban. Stripe prelucrează datele și după <a href="https://stripe.com/privacy" rel="noopener">politica Stripe</a>.</li>
+    <li><b>Anthropic</b> (Claude), doar pentru rapoartele de probleme: conținutul unui raport ajunge la Anthropic când Claude ne ajută să îl citim și să reparăm programul, după <a href="https://www.anthropic.com/legal/privacy" rel="noopener">politica Anthropic</a>.</li>
   </ul>
-  <p>Google, GitHub și Stripe pot prelucra date și în afara Uniunii Europene (de exemplu, în SUA), cu garanțiile cerute de GDPR (cadrul UE-SUA privind protecția datelor și clauzele contractuale standard).</p>
+  <p>Google, GitHub, Stripe și Anthropic pot prelucra date și în afara Uniunii Europene (de exemplu, în SUA), cu garanțiile cerute de GDPR (cadrul UE-SUA privind protecția datelor și clauzele contractuale standard).</p>
 
   <h2>Cât timp le păstrăm</h2>
-  <p>Cât timp folosiți licența și cel mult 3 ani după ultima activare. Apoi le ștergem. Dacă ne cereți să le ștergem mai devreme, le ștergem, dar licența nu mai poate fi activată din nou.</p>
+  <ul>
+    <li><b>Datele comenzii:</b> cât timp folosiți licența și cel mult 3 ani după ultima activare. Apoi le ștergem. Dacă ne cereți să le ștergem mai devreme, le ștergem, dar licența nu mai poate fi activată din nou.</li>
+    <li><b>Acordul pentru oferte:</b> îl folosim până vă dezabonați. Dovada acordului și a dezabonării (datele și versiunea textului bifat) o păstrăm cât păstrăm datele comenzii, ca să putem arăta că v-am respectat alegerea.</li>
+    <li><b>Rapoartele de probleme</b>, cu tot cu captura: până rezolvăm problema și încă 12 luni după rezolvare, ca să putem verifica dacă eroarea revine. Apoi le ștergem. Dacă ne cereți, le ștergem mai devreme.</li>
+  </ul>
 
   <h2>Drepturile dumneavoastră</h2>
-  <p>Puteți cere să vedeți datele, să le corectăm, să le ștergem, să le restricționăm sau să le primiți într-un fișier. Vă puteți opune prelucrării. Ne scrieți la <a href="mailto:iuli.panciu@vipnetworking2024.com">iuli.panciu@vipnetworking2024.com</a> și vă răspundem în cel mult 30 de zile. Aveți dreptul să faceți plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro/" rel="noopener">dataprotection.ro</a>).</p>
+  <p>Puteți cere să vedeți datele, să le corectăm, să le ștergem, să le restricționăm sau să le primiți într-un fișier. Vă puteți opune prelucrării și vă puteți retrage oricând acordul pentru oferte (linkul „Dezabonare” din e-mail). Ne scrieți la <a href="mailto:iuli.panciu@vipnetworking2024.com">iuli.panciu@vipnetworking2024.com</a> și vă răspundem în cel mult 30 de zile. Aveți dreptul să faceți plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro/" rel="noopener">dataprotection.ro</a>).</p>
 
   <h2>Copiii</h2>
   <p>Agentul 007 nu este pentru persoane sub 16 ani.</p>
