@@ -32,6 +32,7 @@
     <div class="card rez" id="rez" hidden>
       <div class="l"><span>Comanda</span><span id="nr"></span></div>
       <div class="l"><span>Suma</span><span>0 lei · gratuit, la lansare</span></div>
+      <div class="l" id="lcard" hidden><span>Cardul</span><span id="card"></span></div>
       <div class="l"><span>E-mailul</span><span class="v">trimis</span></div>
     </div>
     <div class="now ok" style="margin-top:22px"><div><div class="k">Ce urmează</div><div class="t">Deschideți e-mailul</div><div class="a">Apăsați „Descărcați Agentul 007”, apoi deschideți fișierul descărcat. Programul face restul. Nu aveți încă cont Claude? <a href="/agentul-007/primul-pas/">Primul pas</a>.</div></div></div>
@@ -39,16 +40,31 @@
   </section>
 </main>
 <script>
-try {
-  const c = JSON.parse(sessionStorage.getItem("ag007") || "null");
-  if (c) {
-    document.getElementById("pn").textContent = ", " + c.prenume;
-    const ld = document.getElementById("ld");
-    ld.textContent = (c.retrimis ? "V-am retrimis e-mailul cu același cod la " : "V-am trimis un e-mail la ");
-    const b = document.createElement("b"); b.textContent = c.email; ld.appendChild(b);
-    ld.appendChild(document.createTextNode(". În el găsiți linkul de descărcare a programului și codul de activare."));
-    document.getElementById("nr").textContent = c.comanda; document.getElementById("rez").hidden = false;
-  }
+const SERVER = "https://script.google.com/macros/s/AKfycbx93LahkdtHuTjxw5sx5_JjcUyHePyQFwf4PyIYSLlkMbqHg5JtWInM3LZt74OWA2mC/exec";
+const $ = s => document.getElementById(s);
+const arata = c => {
+  if (!c) return;
+  $("pn").textContent = ", " + c.prenume;
+  const ld = $("ld");
+  ld.textContent = (c.retrimis ? "V-am retrimis e-mailul cu același cod la " : "V-am trimis un e-mail la ");
+  const b = document.createElement("b"); b.textContent = c.email; ld.appendChild(b);
+  ld.appendChild(document.createTextNode(". În el găsiți linkul de descărcare a programului și codul de activare."));
+  $("nr").textContent = c.comanda; $("rez").hidden = false;
+  if (c.card && c.card.last4) { $("card").textContent = String(c.card.brand || "card").toUpperCase() + " ···· " + c.card.last4 + " · salvat, nu s-a luat nimic"; $("lcard").hidden = false; }
+};
+const s = new URLSearchParams(location.search).get("s");
+if (s) { // întoarcerea de la Stripe: serverul verifică cardul, abia apoi trimite e-mailul
+  history.replaceState(null, "", location.pathname); // legătura Stripe nu rămâne în bară
+  $("ld").textContent = "Verificăm cardul la Stripe și vă trimitem e-mailul…";
+  fetch(SERVER + "?r=api/card", { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify({ s }) })
+    .then(r => r.json())
+    .then(r => {
+      if (!r.ok) { $("ld").textContent = r.motiv || "Nu am putut verifica cardul. Reluați comanda."; return; }
+      arata({ prenume: r.prenume, email: r.email, comanda: r.comanda, card: r.card });
+    })
+    .catch(() => { $("ld").textContent = "Nu ajung la server. Reîncărcați pagina peste un minut."; });
+} else try {
+  arata(JSON.parse(sessionStorage.getItem("ag007") || "null"));
 } catch (x) {}
 </script>
 <footer class="w"><div class="sub">

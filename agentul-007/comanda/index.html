@@ -53,19 +53,29 @@
 <script>
 const SERVER = "https://script.google.com/macros/s/AKfycbx93LahkdtHuTjxw5sx5_JjcUyHePyQFwf4PyIYSLlkMbqHg5JtWInM3LZt74OWA2mC/exec";
 const $ = s => document.querySelector(s);
+const Q = new URLSearchParams(location.search);
+const PROBA = Q.get("proba") === "1"; // pagina de probă pentru card (Stripe, 0 lei); vizitatorii obișnuiți nu o văd
+const ETICHETA = PROBA ? "Continuați la card" : "Primiți cursul gratuit";
+if (PROBA) { $(".mod").textContent = "Probă · cardul se salvează, 0 lei"; $("#trimite").textContent = ETICHETA; }
+if (Q.get("anulat") === "1") { $("#msg").className = "msg rau"; $("#msg").textContent = "Ați ieșit de pe pagina cardului, iar comanda nu e terminată. Apăsați din nou butonul ca să continuați."; }
 $("#comanda").addEventListener("submit", async e => {
   e.preventDefault();
   const m = $("#msg"), b = $("#trimite");
-  const d = { nume: $("#nume").value.trim(), email: $("#email").value.trim(), termeni: $("#termeni").checked, site: $("#site").value };
+  const d = { nume: $("#nume").value.trim(), email: $("#email").value.trim(), termeni: $("#termeni").checked, site: $("#site").value, proba: PROBA };
   if (d.nume.length < 3 || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)) { m.className = "msg rau"; m.textContent = "Scrieți numele și un e-mail corect."; return; }
   if (!d.termeni) { m.className = "msg rau"; m.textContent = "Bifați termenii și politica de confidențialitate, ca să mergem mai departe."; return; }
-  b.disabled = true; b.classList.add("lucru"); b.textContent = "Trimitem e-mailul…"; m.className = "msg"; m.textContent = "";
-  const inapoi = t => { m.className = "msg rau"; m.textContent = t; b.disabled = false; b.classList.remove("lucru"); b.textContent = "Primiți cursul gratuit"; };
+  b.disabled = true; b.classList.add("lucru"); b.textContent = PROBA ? "Pregătim pagina cardului…" : "Trimitem e-mailul…"; m.className = "msg"; m.textContent = "";
+  const inapoi = t => { m.className = "msg rau"; m.textContent = t; b.disabled = false; b.classList.remove("lucru"); b.textContent = ETICHETA; };
   try {
     // text/plain: cererea pleacă direct, fără întrebarea în plus a browserului (CORS)
     const r = await (await fetch(SERVER + "?r=api/comanda", { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })).json();
     if (!r.ok) return inapoi(r.motiv || "Nu am putut trimite comanda. Încercați din nou.");
     try { sessionStorage.setItem("ag007", JSON.stringify({ prenume: r.prenume || d.nume.split(" ")[0], email: d.email.toLowerCase(), comanda: r.comanda, retrimis: !!r.retrimis })); } catch (x) {}
+    if (r.card) { // cardul se scrie pe pagina securizată Stripe, nu la noi
+      if (!/^https:\/\/checkout\.stripe\.com\//.test(r.card)) return inapoi("Nu am putut deschide pagina cardului. Încercați din nou.");
+      m.className = "msg bun"; m.textContent = "Vă duc la pagina securizată Stripe pentru card…";
+      return setTimeout(() => location.href = r.card, 500);
+    }
     m.className = "msg bun"; m.textContent = "Gata. V-am trimis e-mailul.";
     setTimeout(() => location.href = "/agentul-007/multumim/", 700);
   } catch (err) { inapoi("Nu ajung la server. Verificați internetul și încercați din nou."); }
