@@ -68,3 +68,8 @@ footer .ai b{color:#4b473e;font-weight:600}
 .legal ul{padding-left:20px;margin:0 0 10px}
 @media (max-width:900px){.legal{padding-top:36px}.legal .h1{font-size:32px}}
 .rez #lnr[hidden]+.l{border-top:0}
+.cont-c{max-width:760px;margin:0 auto;padding:30px 34px 24px}
+.cont-c .cc-ld{font-size:18px;line-height:1.5;color:#3d3a32;margin:0 0 20px;letter-spacing:-.01em}
+.cont-c .bun-l li:last-child{border-bottom:0}
+.cont-c .fin{margin-top:14px}
+@media (max-width:900px){.cont-c{padding:24px 20px 18px}.cont-c .cc-ld{font-size:16.5px}}
