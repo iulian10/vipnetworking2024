@@ -1,4 +1,4 @@
-// MONSTRA PROGRAMULUI pe site (Iulian, 08.12.2026): fereastra „Agentul 007 · programul” de pe prima pagină
+// MONSTRA PROGRAMULUI pe site (Iulian, 08.12.2026): fereastra „heycrem · programul” de pe prima pagină
 // rulează singură, în buclă: instalarea (harta) → „Bună ziua, Elena” → cererea → agentul lucrează → rezultatul.
 // Poza și factura se fac ÎN DIRECT în fereastră (Iulian, 08.12 ~13:40–13:47): poza se schimbă pe pixeli, pas cu pas,
 // factura se completează rând cu rând și rămâne deschisă. Nu e un clip: totul se desenează acum, în browser.

@@ -1,4 +1,4 @@
-/* Agentul 007 · HARTA-CREIER (stilul F) — același desen în program și pe site.
+/* heycrem · HARTA-CREIER (stilul F) — același desen în program și pe site.
    Inel de progres în centru, ramuri fine, cartonașe cu pictograme; puncte = pașii etapei.
    Programul o încarcă din ui/harta.js, site-ul din /harta.js (același fișier). */
 "use strict";
